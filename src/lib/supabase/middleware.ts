@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+const AUTH_TIMEOUT_MS = 5_000
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
@@ -34,10 +36,28 @@ export async function updateSession(request: NextRequest) {
   // JWT locally when the project uses asymmetric signing keys instead of asking the
   // Auth server on every request, page and API call alike. With a symmetric key it
   // falls back to the Auth server, so it is never slower than before.
-  const { data } = await supabase.auth.getClaims()
-  const user = data?.claims ?? null
+  // When Supabase can't be reached, auth-js retries a session refresh with backoff for
+  // up to ~30s, longer than Vercel's 25s middleware limit, so every signed-in request
+  // ends in a 504 MIDDLEWARE_INVOCATION_TIMEOUT. Give up after AUTH_TIMEOUT_MS and
+  // answer 503 instead, so an outage shows up as one quickly.
+  const result = await Promise.race([
+    supabase.auth.getClaims(),
+    new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), AUTH_TIMEOUT_MS)),
+  ])
 
   const pathname = request.nextUrl.pathname
+
+  if (result === 'timeout') {
+    const message = 'Supabase Auth did not respond in time. Try again shortly.'
+    return pathname.startsWith('/api/')
+      ? NextResponse.json({ error: message }, { status: 503, headers: { 'Retry-After': '30' } })
+      : new NextResponse(message, {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '30' },
+        })
+  }
+
+  const user = result.data?.claims ?? null
 
   // Redirect unauthenticated users away from protected routes
   if (!user && pathname !== '/login') {
