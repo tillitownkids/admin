@@ -28,7 +28,7 @@ const beats = shots.parseScriptBeats(script);
 // The agent sees every beat with its dialogue floor, in order.
 const prompt = buildBeatTimingPrompt(beats);
 assert.match(prompt, /in this order \[1,2,3,4\]/);
-assert.match(prompt, /Beat 2 — Call[\s\S]*speech: 7\.\d s/);
+assert.match(prompt, /Beat 2 — Call[\s\S]*speech: 6\.\d s/);
 assert.match(prompt, /Beat 4 — Look\nAction: Tilli looks up\.\nDialogue: none/);
 
 // Estimates become accepted clip lengths; dialogue is a floor, 8 s caps action, a missing beat falls back.
@@ -40,7 +40,7 @@ const timings = resolveBeatTimings(beats, { beats: [
 ] });
 assert.deepEqual(timings.map((t) => t.seconds), [4, 8, 8, 5]);
 assert.deepEqual(timings.map((t) => t.estimated), [true, true, true, false]);
-assert.equal(timings[1].speechSeconds > 7, true);
+assert.equal(timings[1].speechSeconds > 6, true);
 for (const timing of timings) assert.ok(shots.SHOT_DURATIONS.includes(timing.seconds));
 assert.deepEqual(resolveBeatTimings(beats, null).map((t) => t.seconds), [5, 8, 5, 5]);
 assert.equal(runtimeSeconds(timings), 25);

@@ -44,7 +44,7 @@ Markdown. One block per beat, numbered from 1 with no gaps, separated by "---":
 EXT — LOCATION NAME — TIME OF DAY — one line on the environment
 
 **[EMOTION]** Curious
-**[WPM]** 126 WPM
+**[WPM]** 140 WPM
 **[ACTION]** What happens in this beat.
 **[DIALOGUE]** Jaksh: "First line." <-Break 1 second-> Tilli: "Reply."
 **[CAMERA]** Medium shot, eye level, slow push-in.
@@ -55,8 +55,8 @@ EXT — LOCATION NAME — TIME OF DAY — one line on the environment
 Rules:
 - ONE BEAT = ONE PHYSICAL IDEA = one camera shot = one storyboard panel. Split compound actions into several beats.
 - The location header uses the exact linked location name. INT for indoors, EXT for outdoors. Keep time of day consistent until the story changes it.
-- Speech is unhurried, about 2 words per second. WPM: 132 excited, 126 normal, 105 emotional; never above 132.
-- At most about 14 spoken words per beat (about 10 when the beat has a <-Break-> tag). Continue a longer line in the next beat; never drop or reword dialogue to fit. Omit [DIALOGUE] for a silent beat.
+- Speech is lively and clear for ages 3 to 6. WPM: 155 excited, 140 normal, 120 whispered or emotional; never above 155.
+- At most about 18 spoken words in an 8-second beat (about 14 when the beat has a <-Break-> tag). Continue a longer line in the next beat; never drop or reword dialogue to fit. Omit [DIALOGUE] for a silent beat.
 - Pause tags look exactly like <-Break 1.5 seconds->: 0.5 s short pause, 1.5 s speaker turn, 2.5 s dramatic.
 - [CAMERA] is one shot: shot size, angle, one move with a speed word, from this vocabulary only:
 ${CAMERA_VOCABULARY}

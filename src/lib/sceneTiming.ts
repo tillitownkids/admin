@@ -55,7 +55,7 @@ export function buildBeatTimingPrompt(beats: ScriptBeat[]): string {
 For every beat, judge:
 - The action and motion: how long they take at a gentle pace a young child can follow. As a guide, a glance or small reaction takes 2 to 3 seconds, a gesture 3 to 4, a few steps or a short task 4 to 6, a longer movement up to 8.
 - The camera move: a slow push-in, pan or crane needs time to read.
-- The dialogue: a beat needs at least its "speech" seconds (words at about 2 per second, plus the written pauses). Action that happens during the speech adds no time; action before or after the line does.
+- The dialogue: a beat needs at least its "speech" seconds (words at about 2.3 to 2.6 per second, plus the written pauses). Action that happens during the speech adds no time; action before or after the line does.
 - A moment to settle after a key line, a discovery or a strong reaction, when the beat has one.
 
 Rules:

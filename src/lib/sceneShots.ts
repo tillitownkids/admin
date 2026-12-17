@@ -115,9 +115,10 @@ export const SHOT_DURATIONS = [4, 5, 6, 8, 10, 12, 15];
 /** Playbook cap: a shot that needs longer should be split in the script. */
 export const SHOT_CAP_SECONDS = 8;
 const SILENT_SHOT_SECONDS = 5;
-const DEFAULT_WPM = 126;
-// 2.2 words/sec. Faster stated rates are ignored: rushed speech is never used to fit a clip.
-const MAX_WPM = 132;
+const DEFAULT_WPM = 140;
+// About 2.6 words/sec, the excited rate tested with scratch audio. Faster stated rates are ignored:
+// rushed speech is never used to fit a clip.
+const MAX_WPM = 155;
 
 export interface ShotTiming {
   dialogueWords: number;

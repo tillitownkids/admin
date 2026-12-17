@@ -150,7 +150,7 @@ For every beat, use exactly this structure:
 
 **[EMOTION]** State the primary emotional tone (e.g. Excited, Normal, Emotional, Fearful, Curious).
 
-**[WPM]** Target speech rate in Words Per Minute (e.g. 132 WPM for Excited, 126 WPM for Normal, 105 WPM for Emotional).
+**[WPM]** Target speech rate in Words Per Minute (e.g. 155 WPM for Excited, 140 WPM for Normal, 120 WPM for Emotional).
 
 **[ACTION]** What happens in this beat.
 
@@ -183,17 +183,17 @@ INT — OLD HOUSE — EVENING — Warm lantern light fills the room.
 
 ## EMOTION & WPM PACING GUIDELINES
 
-All speech is unhurried: about 2 to 2.2 words per second. WPM never goes above 132. Excitement comes from performance, expression, and cutting to a new shot, never from faster speech.
+Speech is lively and clear for ages 3 to 6: about 2.3 to 2.6 words per second. WPM never goes above 155. Excitement comes from performance, shouts, gasps and expression as well as pace.
 
 Choose the **EMOTION** and **WPM** for each beat based on the narrative context:
 
-1. **Excited / Energetic / Panicked** (Target WPM: 126 – 132 WPM, Default: 132 WPM)
+1. **Excited / Energetic / Panicked** (Target WPM: 145 – 155 WPM, Default: 155 WPM)
    - Use for high-energy moments, big discoveries, joyful celebration, shouting, or frantic activity.
 
-2. **Normal / Neutral / Conversational** (Target WPM: 120 – 130 WPM, Default: 126 WPM)
+2. **Normal / Neutral / Conversational** (Target WPM: 135 – 145 WPM, Default: 140 WPM)
    - Use for standard dialogue, casual banter, explanations, or steady narration.
 
-3. **Emotional / Slow / Dramatic** (Target WPM: 95 – 120 WPM, Default: 105 WPM)
+3. **Emotional / Slow / Dramatic** (Target WPM: 105 – 125 WPM, Default: 120 WPM)
    - Use for sad, gentle, intimate, or serious moments, dramatic revelations, bedtime/calm scenes, or long pauses.
 
 ---
@@ -228,7 +228,7 @@ Better:
 
 Each beat becomes ONE camera shot and ONE short video clip of 4 to 8 seconds.
 
-Aim for at most about 14 spoken words in a beat, or about 10 when the beat contains a <-Break-> tag, so its speech fits an 8-second clip at an unhurried pace.
+Aim for at most about 18 spoken words in a beat, or about 14 when the beat contains a <-Break-> tag, so its speech fits an 8-second clip at an unhurried pace.
 
 When a line or an exchange is longer, continue it in the next beat: split at a sentence or clause boundary, and give each beat its own framing. Every spoken word must still appear exactly once and in order; continuing a line in the next beat is the only way to shorten a beat. Never drop, shorten, or reword a line to meet this target. An over-long beat is acceptable; a missing word is not.
 

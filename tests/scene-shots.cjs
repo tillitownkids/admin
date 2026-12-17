@@ -112,12 +112,12 @@ assert.equal(dialogueForVideo(beats[0].dialogue), 'Nimo: "Oh," (pause) "I\'m sor
 assert.deepEqual(planShotTiming({ dialogue: '', wpm: 145 }), { dialogueWords: 0, neededSeconds: 5, seconds: 5, overCap: false, overMax: false });
 // 7 words at 105 WPM = 4 s, + 1.5 s pause + 0.5 s = 6 s.
 assert.deepEqual(planShotTiming(beats[0]), { dialogueWords: 7, neededSeconds: 6, seconds: 6, overCap: false, overMax: false });
-// A stated 185 WPM never speeds speech up: it is capped at 132 WPM (2.2 words/sec).
+// A stated 185 WPM never speeds speech up: it is capped at 155 WPM (about 2.6 words/sec).
 const words = (n) => `A: "${Array(n).fill('word').join(' ')}"`;
-assert.equal(planShotTiming({ dialogue: words(14), wpm: 185 }).seconds, 8);
+assert.equal(planShotTiming({ dialogue: words(14), wpm: 185 }).seconds, 6);
 assert.equal(planShotTiming({ dialogue: words(14), wpm: null }).seconds, 8);
 const long = planShotTiming({ dialogue: words(22), wpm: null });
-assert.equal(long.seconds, 12);
+assert.equal(long.seconds, 10);
 assert.equal(long.overCap, true);
 assert.equal(long.overMax, false);
 const tooLong = planShotTiming({ dialogue: words(60), wpm: null });
@@ -171,7 +171,7 @@ const twoBeats = exported.planClipTiming(beats.slice(0, 2));
 assert.deepEqual([twoBeats.seconds, twoBeats.overMax, twoBeats.shots.map(s => [s.start, s.end])], [12, false, [[0, 6], [6, 12]]]);
 // Beats longer than the longest clip together are squeezed into it and flagged.
 const overlong = exported.planClipTiming([{ dialogue: words(22), wpm: null }, { dialogue: words(14), wpm: null }]);
-assert.deepEqual([overlong.seconds, overlong.overMax, overlong.shots.map(s => [s.start, s.end])], [15, true, [[0, 9], [9, 15]]]);
+assert.deepEqual([overlong.seconds, overlong.overMax, overlong.shots.map(s => [s.start, s.end])], [15, true, [[0, 8], [8, 15]]]);
 
 // A single-beat scene is one continuous shot.
 const singleBeat = buildShotPlan({ ...scene, scriptBeats: script.split('---')[0], storyboardPrompt: 'A 2x2 grid.' }, { lighting: 'Dusk', shots: [direction.shots[0]] });
