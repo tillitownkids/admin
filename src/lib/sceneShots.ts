@@ -249,12 +249,13 @@ For every beat write:
 - Shot size: wide shot, medium wide shot, medium shot, medium close-up, close-up, extreme close-up
 - Angle: eye level, low angle, high angle, over-the-shoulder, POV, child-eye height
 - Camera move: static (locked-off), push-in, pull-back, pan left, pan right, tilt up, tilt down, tracking shot, orbit, crane up, crane down
-- Speed: slow, smooth, gentle, gradual. Never "fast" or "quick".
+- Speed: slow, smooth, gentle, gradual, steady. "brisk" only on wide and medium wide shots; close-ups always slow. Never "fast" or "quick".
+- Optional: one foreground element the camera sees past (a cushion, a door frame, reeds) and a lens hint (35mm Real World default, 24mm chases and the Sleep World, 50mm two people talking, 85mm emotional close-ups).
 Format exactly like: "Medium shot, eye level, slow push-in." A static shot is written "Close-up, eye level, static (locked-off)."
 One shot only: no "then", no cuts, no second framing. Keep the opening framing of the beat's own CAMERA line.
-Consecutive beats must differ in shot size or camera move.
+Consecutive beats must differ in shot size and in camera move, and at least one shot in the scene is not at eye level. Every move needs a reason (reveal, feeling, follow action, what someone sees). Real World scenes sit at child-eye height by default, static for jokes, tracking for running; Sleep World and Tilli's World use orbits, cranes and glides. Shots with dialogue stay steady (static or a slow push-in, medium close-up or close-up) so lip sync stays clean; bigger moves go on shots without dialogue.
 
-"action" — ONE sentence, at most 25 words, stating the single physical action visible in this shot in concrete physical verbs. Name characters and objects exactly as listed. Subject motion only: no camera words, no dialogue, no appearance description, no decorative adjectives.
+"action" — ONE sentence, at most 25 words, stating the main physical action visible in this shot in concrete physical verbs, with its wind-up and settle (for example "crouches, then jumps, lands and wobbles"); whole-body feelings, ending on a held pose. Name characters and objects exactly as listed. Subject motion only: no camera words, no dialogue, no appearance description, no decorative adjectives.
 
 "placement" — where every character in the shot is at its first frame, one entry per character separated by semicolons, in the form "Exact Name: left, center or right of frame, foreground, midground or background, pose, facing which way" (for example "Jaksh: left, foreground, kneeling, facing right; Tilli: right, midground, standing, facing Jaksh"). Copy positions from the beat's storyboard opening frame when it gives them. List every character the shot shows and no one else; keep a character on the same side of frame as in the beat before unless the action moves them. Write "none" when no character is in the shot.
 

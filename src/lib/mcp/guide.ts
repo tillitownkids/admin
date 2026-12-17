@@ -18,7 +18,9 @@ Writes go to the production database. Show the user what you will save and get a
 const CAMERA_VOCABULARY = `- Shot size: wide shot, medium wide shot, medium shot, medium close-up, close-up, extreme close-up
 - Angle: eye level, low angle, high angle, over-the-shoulder, POV, child-eye height
 - Camera move: static (locked-off), push-in, pull-back, pan left, pan right, tilt up, tilt down, tracking shot, orbit, crane up, crane down
-- Speed: slow, smooth, gentle, gradual. Never "fast", "quick" or "whip".`;
+- Speed: slow, smooth, gentle, gradual, steady. "brisk" only on wide and medium wide shots. Close-ups are always slow. Never "fast", "quick" or "whip".
+- Lens (optional style hint at the end of the line): 24mm for chases and the Sleep World, 35mm the Real World default, 50mm two people talking, 85mm emotional close-ups.
+- Foreground (where the location allows): one near object the camera sees past, such as a cushion, a door frame, reeds or a console.`;
 
 export function productionGuide(settings: { targetAudience?: string; tone?: string }): string {
   const audience = settings.targetAudience?.trim() || 'children aged 3 to 6';
@@ -60,8 +62,13 @@ Rules:
 - Pause tags look exactly like <-Break 1.5 seconds->: 0.5 s short pause, 1.5 s speaker turn, 2.5 s dramatic.
 - [CAMERA] is one shot: shot size, angle, one move with a speed word, from this vocabulary only:
 ${CAMERA_VOCABULARY}
-  No "then", no cuts inside a beat. Change shot size or move from one beat to the next.
-- [ACTION] says what happens (no camera words); [MOTION] says how bodies and things move; [SFX] is sound only.
+  No "then", no cuts inside a beat. Write the speed word right before the move ("slow push-in").
+- Shot rhythm: within a sequence, never repeat the same shot size or the same move in back-to-back beats, and use at least one angle that is not eye level. Every move needs a reason: reveal something, show a feeling, follow action, or show what someone sees. A good order is wide (where are we), medium (what happens), close (how it feels), then a move that releases it.
+- Two camera styles. Real World (home, Dubai, family trips): child-eye height by default; static for jokes so the fall or splash reads clearly; tracking alongside for running and racing; push-in for an idea or a feeling. Sleep World and Tilli's World: orbits, crane up, crane down and long glides. Save the orbit for the first time a power appears or a big hug; crane up is the natural last shot of an episode.
+- Talking shots stay steady: beats with dialogue use a medium close-up or close-up (a medium or wide shot when several people must be seen), static or a slow push-in, so the lips stay clean. Bigger moves (tracking, orbit, crane, brisk) go on beats without dialogue or where the speaker is off screen.
+- Name one foreground element in [CAMERA] where the location allows, so a move shows depth.
+- [ACTION] says what happens (no camera words). [MOTION] says how bodies and things move, in order: wind-up, the action, follow-through, settle, plus one secondary motion (hair, clothes, Tilli's glow, the setting). Never repeat [ACTION]. Feelings use the whole body (happy bounces on toes, scared pulls the shoulders up and steps back, proud puffs the chest). End on a pose held about half a second. [SFX] is sound only.
+- After a big action, show a face's reaction: end that beat on it, or give it the next beat. The reaction is often funnier than the action.
 - [DURATION] is the clip length the beat needs on screen, one of ${SHOT_DURATIONS.filter((s) => s <= SHOT_CAP_SECONDS).join(', ')} seconds (never over ${SHOT_CAP_SECONDS} unless the dialogue itself needs it). It can lengthen a beat but never shortens what the dialogue needs. A glance is 2–3 s of action, a gesture 3–4, a short task 4–6.
 - Never invent traits for a character (no robot parts, wheels, glowing eyes) unless their library description says so.
 
@@ -99,6 +106,7 @@ Keep the characters and the location visually identical across all panels and ma
 Panel rules:
 - Start with the shot size and angle from the beat's CAMERA line, then an em dash, then every character in frame by exact name with (side of frame, depth, pose, facing), then the one thing they do. One sentence, at most 40 words, a still frame (no movement, no "then").
 - Keep characters apart and on the same side of frame across panels unless the action moves them.
+- Stage characters at different depths (one foreground, one midground), not side by side on one line, and keep the beat's foreground element in the panel.
 - A sequence with fewer than 4 beats fills its spare panels with alternate framings or detail inserts of its own beats, each starting "(spare)".
 - Never use "hand-drawn", "sketch", "line art", "drawing" or "illustration". Never describe looks; the Characters line is the only place characters are listed.
 
@@ -116,8 +124,8 @@ You choose each sequence's reference images, for its storyboard and for its clip
 ## 4. Video shot directions (save_video_plan)
 
 One call per sequence. Give the sequence's lighting (one phrase, at most 14 words, time of day plus one light quality) and one shot per beat, in beat order:
-- camera: "Medium shot, eye level, slow push-in." — from the vocabulary above, one move, consecutive shots differ in size or move. Keep the beat's own opening framing.
-- action: ONE sentence, at most 25 words, the single visible physical action, exact names, no camera words, no dialogue, no looks.
+- camera: "Medium close-up, child-eye height, static (locked-off), a cushion in the foreground." — from the vocabulary above, one move with its speed word, following the shot rhythm and camera style rules. Keep the beat's own opening framing.
+- action: ONE sentence, at most 25 words, the main action with its wind-up and settle ("crouches, then jumps, lands and wobbles"), exact names, no camera words, no dialogue, no looks.
 - placement: every character in the shot at its first frame, "Name: left/center/right, foreground/midground/background, pose, facing ..." separated by semicolons; copy positions from the storyboard panel. "none" if nobody is in shot.
 Dialogue is inserted word for word by the server from the script, with timing. The server builds the final timestamped clip prompt; read it back from the result.
 

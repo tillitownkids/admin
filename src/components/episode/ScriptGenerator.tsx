@@ -262,17 +262,23 @@ Use only this vocabulary:
 - Shot size: wide shot, medium wide shot, medium shot, medium close-up, close-up, extreme close-up
 - Angle: eye level, low angle, high angle, over-the-shoulder, POV, child-eye height
 - Camera move: static (locked-off), push-in, pull-back, pan left, pan right, tilt up, tilt down, tracking shot, orbit, crane up, crane down
-- Speed: slow, smooth, gentle, gradual. Never "fast", "quick", or "whip".
+- Speed: slow, smooth, gentle, gradual, steady. "brisk" only on wide and medium wide shots; close-ups always slow. Never "fast", "quick", or "whip".
+- Lens (optional hint): 24mm chases and the Sleep World, 35mm Real World default, 50mm two people talking, 85mm emotional close-ups.
+- Foreground: name one near object the camera sees past where the location allows (a cushion, a door frame, reeds).
 
 One primary camera move per beat; two combined moves is the maximum. Never cut inside a beat: no "then cutting to" and no second framing. If the moment needs a second framing, it is a second beat.
 
-Change the shot size or the camera move from one beat to the next (for example wide shot, then medium shot, then close-up as the emotion rises). Two beats in a row with the same shot size and the same move make the episode feel flat.
+Change the shot size or the camera move from one beat to the next (for example wide shot, then medium shot, then close-up as the emotion rises). Two beats in a row with the same shot size or the same move make the episode feel flat. Use at least one angle that is not eye level in every sequence. Every move needs a reason: reveal, feeling, follow action, or what someone sees.
+
+Two camera styles: the Real World at child-eye height (static for jokes, tracking for running and racing, push-in for an idea or feeling); the Sleep World and Tilli's World with orbits, crane up, crane down and long glides. Save the orbit for the first time a power appears or a big hug.
+
+Beats with dialogue keep the camera steady (static or a slow push-in, medium close-up or close-up) so lip sync stays clean; bigger moves go on beats without dialogue.
 
 Never use loose phrases such as "camera looks at" or "camera captures". Camera movement belongs only in CAMERA; subject movement belongs only in MOTION.
 
 7. MOTION describes PHYSICAL MOVEMENT.
 
-Describe character movement, environmental movement, transformations, or important visual changes.
+Describe character movement, environmental movement, transformations, or important visual changes, in order: wind-up, the action, follow-through, settle, plus one secondary motion (hair, clothes, Tilli's glow, the setting). Feelings use the whole body. End on a pose held about half a second. After a big action, show a face's reaction.
 
 Do not repeat the ACTION word-for-word.
 
