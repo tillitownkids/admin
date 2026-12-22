@@ -14,9 +14,12 @@ import {
 
 export interface AiCallOptions {
   webSearch?: boolean;
-  /** Sampling temperature; 0 for checks that must give the same answer every run. The model's default when absent. */
+  /** Sampling temperature, used by Kimi only (Claude no longer accepts one). The model's default when absent. */
   temperature?: number;
 }
+
+/** A Claude request without its tools; messages hold the opening prompt. */
+export type ClaudeRequest = Omit<Anthropic.Beta.Messages.MessageCreateParamsNonStreaming, 'stream' | 'tools'>;
 
 const TOOL_NAME = 'web_search';
 const TOOL_DESCRIPTION =
@@ -149,30 +152,28 @@ export async function converseWithWebSearch(
 /** Anthropic Messages API with the web_search tool. Returns the final (non tool_use) message. */
 export async function claudeWithWebSearch(
   client: Anthropic,
-  model: string,
-  prompt: string,
-  maxTokens: number,
-): Promise<Anthropic.Message> {
-  const messages: Anthropic.MessageParam[] = [{ role: 'user', content: prompt }];
-  const tools: Anthropic.Tool[] = [
+  request: ClaudeRequest,
+): Promise<Anthropic.Beta.Messages.BetaMessage> {
+  const messages = [...request.messages];
+  const tools: Anthropic.Beta.Messages.BetaTool[] = [
     { name: TOOL_NAME, description: TOOL_DESCRIPTION, input_schema: TOOL_INPUT_SCHEMA },
   ];
   let searchesUsed = 0;
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     // Large output budgets require streaming in the Anthropic SDK.
-    const response = await client.messages.stream({ model, max_tokens: maxTokens, messages, tools }).finalMessage();
+    const response = await client.beta.messages.stream({ ...request, messages, tools }).finalMessage();
     if (response.stop_reason !== 'tool_use') return response;
 
     messages.push({ role: 'assistant', content: response.content });
 
-    const toolUses = response.content.filter((block): block is Anthropic.ToolUseBlock => block.type === 'tool_use');
+    const toolUses = response.content.filter((block): block is Anthropic.Beta.Messages.BetaToolUseBlock => block.type === 'tool_use');
     const results = await Promise.all(
       toolUses.map((toolUse) => runTool(toolUse.name, toolUse.input, searchesUsed++)),
     );
     messages.push({
       role: 'user',
-      content: toolUses.map((toolUse, i): Anthropic.ToolResultBlockParam => ({
+      content: toolUses.map((toolUse, i): Anthropic.Beta.Messages.BetaToolResultBlockParam => ({
         type: 'tool_result',
         tool_use_id: toolUse.id,
         content: results[i].text,

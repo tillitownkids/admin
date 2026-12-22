@@ -2,7 +2,9 @@ import { ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import Anthropic from "@anthropic-ai/sdk";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import { getGlobalSettingsAction } from "@/actions/settingsAction";
-import { type AiCallOptions, claudeWithWebSearch, converseWithWebSearch, isWebSearchEnabled } from "@/lib/services/ai/webSearch";
+import { type AiCallOptions, type ClaudeRequest, claudeWithWebSearch, converseWithWebSearch, isWebSearchEnabled } from "@/lib/services/ai/webSearch";
+
+const CLAUDE_MIN_OUTPUT_TOKENS = 32000;
 
 export class AiService {
   private anthropicClient: Anthropic;
@@ -86,22 +88,26 @@ export class AiService {
   }
 
   private async callClaude(prompt: string, maxTokens: number, options?: AiCallOptions) {
-    const model = "claude-sonnet-4-5-20250929";
+    // Thinking is always on for this model and counts toward max_tokens, so small per-task budgets
+    // get a floor. options.temperature is not sent: the model rejects sampling parameters.
+    const request: ClaudeRequest = {
+      model: "claude-opus-5-6",
+      max_tokens: Math.max(maxTokens, CLAUDE_MIN_OUTPUT_TOKENS),
+      output_config: { effort: "medium" },
+      // If a safety check declines the request, the API retries it on another Claude model.
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      messages: [{ role: "user", content: prompt }],
+    };
     // Large output budgets require streaming in the Anthropic SDK. Collect
     // the completed message here to preserve the existing { text } contract.
     const response = isWebSearchEnabled(options)
-      ? await claudeWithWebSearch(this.anthropicClient, model, prompt, maxTokens)
-      : await this.anthropicClient.messages.stream({
-          model,
-          max_tokens: maxTokens,
-          ...(options?.temperature !== undefined ? { temperature: options.temperature } : {}),
-          messages: [
-            {
-              role: "user",
-              content: prompt,
-            },
-          ],
-        }).finalMessage();
+      ? await claudeWithWebSearch(this.anthropicClient, request)
+      : await this.anthropicClient.beta.messages.stream(request).finalMessage();
+
+    if (response.stop_reason === "refusal") {
+      throw new Error("Claude's safety check declined this request, so nothing was generated. Try rewording the content.");
+    }
 
     if (response.stop_reason === "max_tokens") {
       throw new Error("AI generation reached its output limit before finishing. The incomplete response was not accepted. Try generating the content in smaller sections.");
